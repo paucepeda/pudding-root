@@ -4,6 +4,8 @@
     <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
     <queries>
         <package android:name="me.weishu.kernelsu" />
@@ -47,5 +49,17 @@
             android:exported="false"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:theme="@style/AppTheme" />
+
+        <service
+            android:name=".TemporalRootService"
+            android:exported="true"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Runs temporary KernelSU root exploit via Shizuku when requested by Termux Desktop Dock." />
+            <intent-filter>
+                <action android:name="com.pudding.action.REQUEST_TEMPORAL_ROOT" />
+            </intent-filter>
+        </service>
     </application>
 </manifest>
