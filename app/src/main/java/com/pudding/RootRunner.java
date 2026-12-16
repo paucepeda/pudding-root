@@ -72,6 +72,11 @@ public class RootRunner implements Runnable {
         return sh(command, new String[]{});
     }
 
+    static boolean isKsuModuleLoaded() {
+        String mods = sh("grep -i -E '^(kernelsu|sukisu) ' /proc/modules 2>/dev/null");
+        return mods != null && (mods.contains("kernelsu") || mods.contains("sukisu"));
+    }
+
     /** China (CN) builds use the CN offsets; global/EU/IN fall back to global. */
     private static boolean isCnBuild() {
         String[] sources = {Build.ID, Build.DISPLAY, Build.FINGERPRINT};
@@ -117,7 +122,7 @@ public class RootRunner implements Runnable {
                         }
                     }
                 }
-                if (log.contains("KSU_LOADED")) {
+                if (log.contains("KSU_LOADED") || isKsuModuleLoaded()) {
                     sink.onDone(true, "SUCCESS: KernelSU loaded. Verify with: adb shell su -c id");
                     return;
                 }

@@ -61,8 +61,6 @@ public final class TemporalRootService extends Service {
 
         if (!RUNNING.compareAndSet(false, true)) {
             sendResult(callback, STATUS_ERROR, "PuddingRoot ya está ejecutando el exploit.");
-            stopForegroundCompat();
-            stopSelf();
             return START_NOT_STICKY;
         }
 
